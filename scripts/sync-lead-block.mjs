@@ -29,13 +29,13 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
    afterSection: where the target section carries no id to name, give its class instead (it must
    be the only <section> with that class on the page) and the block goes after that section. */
 export const LEAD_PAGES = {
-  'payroll/self-employed-tax':          { variant: 'full', source: 'province' },
+  'payroll/self-employed-tax':          { variant: 'compact', source: 'province' },
   'tax-on-extra-income/bonus':          { variant: 'full', source: 'province' },
-  'tax-on-extra-income/commission':     { variant: 'full', source: 'province' },
-  'tax-on-extra-income/capital-gains':  { variant: 'full', source: 'province' },
+  'tax-on-extra-income/commission':     { variant: 'compact', source: 'province' },
+  'tax-on-extra-income/capital-gains':  { variant: 'compact', source: 'province' },
   'payroll/take-home-pay':              { variant: 'full', source: 'province', afterSection: 'answer' },
-  'payroll/payroll-deductions':         { variant: 'full', source: 'province' },
-  'payroll/pay-raise':                  { variant: 'full', source: 'province' },
+  'payroll/payroll-deductions':         { variant: 'compact', source: 'province' },
+  'payroll/pay-raise':                  { variant: 'compact', source: 'province' },
   'payroll/quebec-income-tax':          { variant: 'quebec', after: 'brackets' },
   'payroll/hourly-to-salary':           { variant: 'compact', after: 'pay-ladder' },
   'business/profit-margin':             { variant: 'compact' },

@@ -125,8 +125,12 @@
   </section>
 
   <!-- lead-block:start -->
-  <aside class="lead-block" id="lead-block" data-variant="full" data-province-source="province" aria-labelledby="lead-title">
-    <h2 class="lead-title" id="lead-title">Want an accountant to take it from here?</h2>
+  <aside class="lead-block lead-block-compact" id="lead-block" data-variant="compact" data-province-source="province" aria-label="Partner accountant">
+    <div class="lead-compact-row">
+      <p class="lead-compact-line">Behind on filings, holding a CRA letter, or need a bookkeeper? Our partner accountant can contact you.</p>
+      <button class="lead-toggle" id="lead-toggle" type="button" aria-expanded="false" aria-controls="lead-panel">Ask to be contacted</button>
+    </div>
+    <div class="lead-panel" id="lead-panel" hidden>
     <p class="lead-partner">Partner accountant: <a href="https://www.ryanelliott.ca/" target="_blank" rel="sponsored nofollow noopener">Elliott Accounting Group Inc.</a></p>
     <p>They take on late and multi-year tax filings, CRA notices, small-business bookkeeping, GST/HST and payroll, for clients across Canada. Send a request and they aim to respond within one business day.</p>
     <p class="lead-note">calc-hq.ca is a calculator site and does not give tax or accounting advice. calc-hq.ca is paid a referral fee if you become a client of Elliott Accounting Group Inc. through this form.</p>
@@ -180,6 +184,7 @@
       <button class="btn" id="lead-submit" type="submit" disabled>Send my request</button>
       <p class="lead-status" id="lead-status" role="status" aria-live="polite" hidden></p>
     </form>
+    </div>
   </aside>
   <script type="module" src="/assets/js/lead-block.js"></script>
   <!-- lead-block:end -->
