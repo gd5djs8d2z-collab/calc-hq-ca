@@ -337,7 +337,7 @@
     {
       "page": "/payroll/pay-raise/",
       "surface": "main",
-      "anchor": "year {} Want",
+      "anchor": "year {} Behind",
       "reason": "Calculator result placeholder in the static HTML; the page script overwrites it on load."
     },
     {
@@ -589,7 +589,7 @@
     {
       "page": "/payroll/self-employed-tax/",
       "surface": "main",
-      "anchor": "CPP {} Want",
+      "anchor": "CPP {} Behind",
       "reason": "Calculator result placeholder in the static HTML; the page script overwrites it on load."
     },
     {
@@ -1435,7 +1435,7 @@
     {
       "page": "/tax-on-extra-income/capital-gains/",
       "surface": "main",
-      "anchor": "gain {} Want",
+      "anchor": "gain {} Behind",
       "reason": "Calculator result placeholder in the static HTML; the page script overwrites it on load."
     },
     {
@@ -2683,7 +2683,7 @@
     {
       "page": "/tax-on-extra-income/commission/",
       "surface": "main",
-      "anchor": "commission {} Want",
+      "anchor": "commission {} Behind",
       "reason": "Calculator result placeholder in the static HTML; the page script overwrites it on load."
     },
     {
