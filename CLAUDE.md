@@ -114,3 +114,9 @@ where a generator owns the tags (noted below).
 
 Exemptions live in `EXEMPT` in `check-seo.mjs`, each with a reason and date. Today:
 `/payroll/take-home-pay/` title and meta are frozen during its ranking recovery.
+
+**Head-tag freeze until 2027-01-15** (owner, 2026-12-07). No `<title>` or meta-description
+change on any page — pay-raise and take-home-pay above all — so the November and December
+2026 core updates can be read cleanly. The two retitles that shipped with the freeze
+(`/benefits/cdb/`, `/key-dates-limits/ccb-payment-dates/`) are the last until then. Ask before
+touching either tag on any page, even to fix a gate failure.
