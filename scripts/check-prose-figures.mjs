@@ -414,11 +414,19 @@ export async function loadContext() {
   const spec = "'/data/rates-2026.js'";
   if (src.split(spec).length !== 2) throw new Error(`tax-engine.js should import ${spec} exactly once — loader rewrite would not be faithful`);
   const engine = await import('data:text/javascript,' + encodeURIComponent(src.replace(spec, JSON.stringify(ratesUrl))));
-  // The payroll engine (T4127 withholding) loads the same way, so pages can register figures it computes.
+  // The payroll engine (T4127 withholding) loads the same way, with both of its rates imports
+  // pointed at the files on disk. It carries two editions; registry expressions see the 2026 one
+  // unqualified (pages quote 2026 payroll figures), and P26 / P27 name the two explicitly, so a
+  // figure never depends on the date the gate runs. payYear/yearNet run a year of pays through
+  // either (scripts/payroll-year.mjs).
   const psrc = readFileSync(new URL('assets/js/payroll-engine.js', ROOT_URL), 'utf8');
-  if (psrc.split(spec).length !== 2) throw new Error(`payroll-engine.js should import ${spec} exactly once — loader rewrite would not be faithful`);
-  const payroll = await import('data:text/javascript,' + encodeURIComponent(psrc.replace(spec, JSON.stringify(ratesUrl))));
-  return { TC, scope: { ...rates, ...engine, ...payroll, TC } };
+  const spec27 = "'/data/rates-2027.js'";
+  for (const sp of [spec, spec27]) if (psrc.split(sp).length !== 2) throw new Error(`payroll-engine.js should import ${sp} exactly once — loader rewrite would not be faithful`);
+  const pmod = await import('data:text/javascript,' + encodeURIComponent(psrc.replace(spec, JSON.stringify(ratesUrl)).replace(spec27, JSON.stringify(new URL('data/rates-2027.js', ROOT_URL).href))));
+  const bind = (year) => ({ ...pmod, ...pmod.ENGINES[year] });
+  const payroll = bind(2026), payroll27 = bind(2027);
+  const { payYear, yearNet } = await import(new URL('scripts/payroll-year.mjs', ROOT_URL).href);
+  return { TC, scope: { ...rates, ...engine, ...payroll, TC, P26: payroll, P27: payroll27, payYear, yearNet } };
 }
 
 async function main() {

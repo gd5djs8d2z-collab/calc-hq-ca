@@ -1,0 +1,89 @@
+{
+ "_source": "CRA T4127 124th edition, Table 8.2 Other rates and amounts for 2027 — thrrtsmnts-01-27e.csv, retrieved 2026-12-08. Non-numeric cells (BPAF, BPAMB, BPAYT, a dash for no indexing) are kept as text.",
+ "Federal": {
+  "Basic amount": "BPAF",
+  "Index rate": 0.026,
+  "LCP rate": 0.15,
+  "LCP amount": 750,
+  "CEA": 1540
+ },
+ "AB": {
+  "Basic amount": 23225,
+  "Index rate": 0.02
+ },
+ "BC": {
+  "Basic amount": 13216,
+  "Index rate": "-",
+  "S2": 690
+ },
+ "MB": {
+  "Basic amount": "BPAMB",
+  "Index rate": "-",
+  "LCP rate": 0.15,
+  "LCP amount": 1800
+ },
+ "NB": {
+  "Basic amount": 14019,
+  "Index rate": 0.026,
+  "LCP rate": 0.2,
+  "LCP amount": 2000
+ },
+ "NL": {
+  "Basic amount": 15495,
+  "Index rate": 0.033
+ },
+ "NS": {
+  "Basic amount": 12350,
+  "Index rate": 0.035,
+  "LCP rate": 0.2,
+  "LCP amount": 2000
+ },
+ "NT": {
+  "Basic amount": 18672,
+  "Index rate": 0.026
+ },
+ "NU": {
+  "Basic amount": 20170,
+  "Index rate": 0.026
+ },
+ "ON": {
+  "Basic amount": 13261,
+  "Index rate": 0.021,
+  "S2": 306,
+  "T4 to V1": 0,
+  "V1 rate": 0,
+  "surtax": [
+   {
+    "over": 5940,
+    "rate": 0.2
+   },
+   {
+    "over": 7603,
+    "rate": 0.36
+   }
+  ]
+ },
+ "PE": {
+  "Basic amount": 15000,
+  "Index rate": "-"
+ },
+ "QC": {
+  "Basic amount": "-",
+  "Index rate": "-",
+  "Abatement": 0.165
+ },
+ "SK": {
+  "Basic amount": 21411,
+  "Index rate": 0.026,
+  "LCP rate": 0.175,
+  "LCP amount": 875
+ },
+ "YT": {
+  "Basic amount": "BPAYT",
+  "Index rate": 0.026,
+  "CEA": 1540
+ },
+ "Outside Canada": {
+  "Surtax": 0.48
+ }
+}

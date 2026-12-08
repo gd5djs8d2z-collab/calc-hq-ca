@@ -255,6 +255,11 @@ const SRC = {
   // renewal contracts that come into effect after June 30, 2020" — so Manitoba charges
   // NO retail sales tax on the premium, unlike Quebec/Ontario/Saskatchewan.
   mbRst2020:      'https://www.gov.mb.ca/finance/taxation/pubs/bulletins/061.pdf',
+  // ── T4127 124th edition, effective January 1, 2027 (republished 2026-11-23 and 2026-11-30) ──
+  t4127Jan27:      'https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html',
+  t4127Jan27Rates: 'https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv', // Table 8.1, 2027
+  t4127Jan27Other: 'https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv',         // Table 8.2, 2027
+  t4127Jan27CppBase: 'https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-br-01-27e.csv',      // Table 8.4, 2027
 };
 
 export const TAX_CONSTANTS_2026 = {
@@ -973,6 +978,241 @@ export const TAX_CONSTANTS_2026 = {
       employeeBaseRateFrom:{ value: 0.0495, source_url: SRC.t4127Jul, last_verified: '2026-10-20', status: 'announced' },
       employeeBaseRateTo:  { value: 0.0475, source_url: SRC.t4127Jul, last_verified: '2026-10-20', status: 'announced' },
     },
+  },
+
+  /* ── PAYROLL FROM JANUARY 1, 2027 — CRA T4127, 124th edition, all twelve jurisdictions ──
+     What CRA has published for the first 2027 payroll: CPP, CPP2 and EI from the CRA rates
+     pages, the federal brackets and amounts from the CRA indexation page, and the provinces
+     and territories from T4127's 124th edition (Tables 8.1/8.2 and the chapter 4 formulas).
+     Read by data/rates-2027.js. The payroll deductions calculator switches to these on
+     January 1, 2027 (by the visitor's date); every other calculator stays on the 2026 annual
+     stamps until the 2027 annual-engine update. Quebec is not a T4127 province.
+     Not re-stamped because T4127 2027 shows them unchanged: the Ontario Health Premium
+     schedule (V2 formula, same bands and caps), the CPP basic exemption ($3,500) and the
+     first additional CPP rate (1%). CRA republished the 124th edition twice in November
+     2026, so this block re-verifies on the January cadence. All read 2026-12-08. */
+  payroll2027: {
+    _cadence: 'january',
+    _effectiveFrom: '2027-01-01', // published in late 2026; history rows date from when they apply
+    federal: {
+      // CRA indexation page, 2027 column ("Indexation increase 2.6 %"); same thresholds and
+      // rates as T4127 2027 Table 8.1 (Federal R: 0.14, 0.205, 0.26, 0.29, 0.33).
+      indexationFactor:   { value: 0.026, source_url: SRC.craIndexed, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,      max: 60044,    rate: 0.14 },
+          { min: 60044,  max: 120088,   rate: 0.205 },
+          { min: 120088, max: 186157,   rate: 0.26 },
+          { min: 186157, max: 265203,   rate: 0.29 },
+          { min: 265203, max: Infinity, rate: 0.33 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: { max: 16879, min: 15214, phaseOutStart: 186157, phaseOutEnd: 265203, creditRate: 0.14 },
+             source_url: SRC.craIndexed, last_verified: '2026-12-08' },
+      canadaEmploymentAmountBase: { value: 1540, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' }, // Table 8.2 CEA
+    },
+    cpp: {
+      // CRA "CPP contribution rates, maximums and exemptions", row "2027" (page modified 2026-11-09)
+      rate:                    { value: 0.0575,  source_url: SRC.cpp,  last_verified: '2026-12-08' },
+      ympe:                    { value: 76700,   source_url: SRC.cpp,  last_verified: '2026-12-08' },
+      maxEmployeeContribution: { value: 4209.00, source_url: SRC.cpp,  last_verified: '2026-12-08' },
+      // T4127 2027 Table 8.4: base rate 0.0475 (the April 28, 2026 cut, now in force), max $3,477
+      baseCpp1Rate:            { value: 0.0475,  source_url: SRC.t4127Jan27CppBase, last_verified: '2026-12-08' },
+      cpp2: {
+        rate:            { value: 0.04,  source_url: SRC.cpp2, last_verified: '2026-12-08' },
+        yampe:           { value: 87400, source_url: SRC.cpp2, last_verified: '2026-12-08' },
+        maxContribution: { value: 428,   source_url: SRC.cpp2, last_verified: '2026-12-08' },
+      },
+    },
+    ei: {
+      // CRA "EI premium rates and maximums", federal row "2027"; employer rate from T4127 2027 Table 8.7
+      rate:                { value: 0.0164,  source_url: SRC.ei, last_verified: '2026-12-08' },
+      maxInsurableEarnings:{ value: 70800,   source_url: SRC.ei, last_verified: '2026-12-08' },
+      maxEmployeePremium:  { value: 1161.12, source_url: SRC.ei, last_verified: '2026-12-08' },
+      employerRate:        { value: 0.02296, source_url: SRC.t4127Jan27, last_verified: '2026-12-08' },
+    },
+    ON: {
+      indexationFactor: { value: 0.021, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' }, // Table 8.2 "Index rate"
+      brackets: {
+        value: [
+          { min: 0,      max: 55023,    rate: 0.0505 },
+          { min: 55023,  max: 110049,   rate: 0.0915 },
+          { min: 110049, max: 150000,   rate: 0.1116 },
+          { min: 150000, max: 220000,   rate: 0.1216 },
+          { min: 220000, max: Infinity, rate: 0.1316 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa:                 { value: 13261, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      surtax:              { value: [{ over: 5940, rate: 0.2 }, { over: 7603, rate: 0.36 }],
+                             source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      ontarioTaxReduction: { value: { basic: 306 }, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' }, // Table 8.2 S2
+    },
+    // Index rate 2.0%: the lower of CPI and 2.0% (Alberta's escalator, Table 8.2 note).
+    AB: {
+      indexationFactor: { value: 0.02, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 62424,     rate: 0.08 },
+          { min: 62424,   max: 157344,    rate: 0.1 },
+          { min: 157344,  max: 188813,    rate: 0.12 },
+          { min: 188813,  max: 251750,    rate: 0.13 },
+          { min: 251750,  max: 377625,    rate: 0.14 },
+          { min: 377625,  max: Infinity,  rate: 0.15 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 23225, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      // K5P = ((K1P + K2P) − $4,993.92) × 0.25, never negative. $4,993.92 = 8% × $62,424.
+      k5p: { value: { threshold: 4993.92, rate: 0.25 }, source_url: SRC.t4127Jan27, last_verified: '2026-12-08' },
+    },
+    // Indexation paused at 2026 levels for 2027-2030 (T4127 2027 "What's new"), so the thresholds
+    // and BPA repeat 2026's; the lowest rate is the full-year 5.60%, no longer prorated.
+    BC: {
+      brackets: {
+        value: [
+          { min: 0,       max: 50363,     rate: 0.056 },
+          { min: 50363,   max: 100728,    rate: 0.077 },
+          { min: 100728,  max: 115648,    rate: 0.105 },
+          { min: 115648,  max: 140430,    rate: 0.1229 },
+          { min: 140430,  max: 190405,    rate: 0.147 },
+          { min: 190405,  max: 265545,    rate: 0.168 },
+          { min: 265545,  max: Infinity,  rate: 0.205 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 13216, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      kp: { value: [0, 1058, 3878, 5948, 9332, 13331, 23156], source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08' },
+      // Factor S: the lesser of T4 and $690, less 3.56% of A over $25,570; $0 above $44,952.
+      taxReduction: { value: { max: 690, start: 25570, rate: 0.0356, cutoff: 44952 }, source_url: SRC.t4127Jan27, last_verified: '2026-12-08' },
+    },
+    // No indexing (Table 8.2 "—"). BPAMB: $15,780 to $200,000 of net income, falling to $0 at $400,000.
+    MB: {
+      brackets: {
+        value: [
+          { min: 0,       max: 47000,     rate: 0.108 },
+          { min: 47000,   max: 100000,    rate: 0.1275 },
+          { min: 100000,  max: Infinity,  rate: 0.174 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpaPhaseOut: { value: { max: 15780, min: 0, phaseOutStart: 200000, phaseOutEnd: 400000 }, source_url: SRC.t4127Jan27, last_verified: '2026-12-08' },
+    },
+    NB: {
+      indexationFactor: { value: 0.026, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 53693,     rate: 0.094 },
+          { min: 53693,   max: 107388,    rate: 0.14 },
+          { min: 107388,  max: 198902,    rate: 0.16 },
+          { min: 198902,  max: Infinity,  rate: 0.195 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 14019, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    // BPA: $15,000 plus indexation = $15,495 (T4127 2027 "What's new"); no proration in 2027.
+    NL: {
+      indexationFactor: { value: 0.033, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 46152,     rate: 0.087 },
+          { min: 46152,   max: 92303,     rate: 0.145 },
+          { min: 92303,   max: 164792,    rate: 0.158 },
+          { min: 164792,  max: 230710,    rate: 0.178 },
+          { min: 230710,  max: 294734,    rate: 0.198 },
+          { min: 294734,  max: 589469,    rate: 0.208 },
+          { min: 589469,  max: 1178938,   rate: 0.213 },
+          { min: 1178938, max: Infinity,  rate: 0.218 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 15495, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    NS: {
+      indexationFactor: { value: 0.035, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 32080,     rate: 0.0879 },
+          { min: 32080,   max: 64160,     rate: 0.1495 },
+          { min: 64160,   max: 100827,    rate: 0.1667 },
+          { min: 100827,  max: 162624,    rate: 0.175 },
+          { min: 162624,  max: Infinity,  rate: 0.21 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 12350, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    NT: {
+      indexationFactor: { value: 0.026, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 54381,     rate: 0.059 },
+          { min: 54381,   max: 108765,    rate: 0.086 },
+          { min: 108765,  max: 176827,    rate: 0.122 },
+          { min: 176827,  max: Infinity,  rate: 0.1405 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 18672, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    NU: {
+      indexationFactor: { value: 0.026, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 57252,     rate: 0.04 },
+          { min: 57252,   max: 114503,    rate: 0.07 },
+          { min: 114503,  max: 186156,    rate: 0.09 },
+          { min: 186156,  max: Infinity,  rate: 0.115 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 20170, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    // No indexing (Table 8.2 "—"). The 20% band over $200,000 is the full-year rate, not July's prorated 21%.
+    PE: {
+      brackets: {
+        value: [
+          { min: 0,       max: 33928,     rate: 0.095 },
+          { min: 33928,   max: 65820,     rate: 0.1347 },
+          { min: 65820,   max: 106890,    rate: 0.166 },
+          { min: 106890,  max: 142520,    rate: 0.1762 },
+          { min: 142520,  max: 200000,    rate: 0.19 },
+          { min: 200000,  max: Infinity,  rate: 0.2 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 15000, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    // BPA: indexation plus $500 (Saskatchewan Affordability Act, Table 8.2 note).
+    SK: {
+      indexationFactor: { value: 0.026, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 55950,     rate: 0.105 },
+          { min: 55950,   max: 159856,    rate: 0.125 },
+          { min: 159856,  max: Infinity,  rate: 0.145 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+      bpa: { value: 21411, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+    },
+    // BPAYT = BPAF (the federal formula); CEA $1,540 for K4P (Table 8.2).
+    YT: {
+      indexationFactor: { value: 0.026, source_url: SRC.t4127Jan27Other, last_verified: '2026-12-08' },
+      brackets: {
+        value: [
+          { min: 0,       max: 60044,     rate: 0.064 },
+          { min: 60044,   max: 120088,    rate: 0.09 },
+          { min: 120088,  max: 186157,    rate: 0.109 },
+          { min: 186157,  max: 500000,    rate: 0.128 },
+          { min: 500000,  max: Infinity,  rate: 0.15 },
+        ],
+        source_url: SRC.t4127Jan27Rates, last_verified: '2026-12-08',
+      },
+    },
+
   },
 
   /* ── CAPITAL GAINS (2026) ──────────────────────────────────────────────────── */

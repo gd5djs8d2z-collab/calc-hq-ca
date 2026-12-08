@@ -1,0 +1,22 @@
+{
+ "_source": "CRA T4127 124th edition, Tables 8.3, 8.4, 8.6 and 8.7 (CPP total, base CPP, second additional CPP, EI) for 2027, CPP/EI outside Quebec — cpp-qpp-ttl-01-27e.csv, cpp-qpp-br-01-27e.csv, cpp-qpp-scnd-addntl-01-27e.csv, ei-01-27e.csv, retrieved 2026-12-08",
+ "cpp": {
+  "ympe": 76700.0,
+  "basicExemption": 3500.0,
+  "rate": 0.0575,
+  "maxEmployeeContribution": 4209.0,
+  "baseRate": 0.0475,
+  "maxBase": 3477.0
+ },
+ "cpp2": {
+  "yampe": 87400.0,
+  "rate": 0.04,
+  "maxContribution": 428.0
+ },
+ "ei": {
+  "maxInsurableEarnings": 70800.0,
+  "rate": 0.0164,
+  "employerRate": 0.02296,
+  "maxEmployeePremium": 1161.12
+ }
+}
