@@ -53,6 +53,7 @@ export function periodStart(cadence, asOf) {
  *  (statutory). Anchored on the leaf's last_verified stamp — the value is in force for the
  *  period that contains the date it was confirmed. This is what makes the file idempotent. */
 export function effectiveFrom(rec) {
+  if (rec.effectiveFrom) return rec.effectiveFrom;   // a block published ahead of its start date (_effectiveFrom)
   const start = periodStart(rec.cadence, new Date(`${rec.last_verified}T00:00:00Z`));
   return start ? start.toISOString().slice(0, 10) : null;
 }

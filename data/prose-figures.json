@@ -46,6 +46,7 @@
     "/guides/fhsa-eligibility/",
     "/tax-on-extra-income/capital-gains/",
     "/guides/capital-gains-tax/",
+    "/guides/january-2027-paycheque/",
     "/business/gst-hst/",
     "/business/",
     "/payroll/payroll-deductions/",
@@ -217,7 +218,7 @@
     {
       "page": "/payroll/payroll-deductions/",
       "surface": "main",
-      "anchor": "A biweekly cheque of {} in Ontario",
+      "anchor": "a biweekly cheque of {} in Ontario",
       "reason": "Example input: the gross biweekly pay the worked examples start from. Every deduction, total and comparison computed from it is registered."
     },
     {
@@ -2895,6 +2896,108 @@
       "surface": "jsonld",
       "anchor": "the {} Ontario",
       "reason": "Worked-example input: not derived from a stamp. Same $650,000 price reused in the FAQ."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {} {*}",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {} {*}",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {} {*}",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{*} {} {*}",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "On {}, EI ran out",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pay on {} has",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "{} is closer",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "reach: on {}, EI stops",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "On {}, the first 2027 pay has",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "On a {} salary",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "On {} paid every two weeks",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "by {*} on {} and by",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "and by {*} on {}. The smaller",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "On a {} salary",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "On {} paid every two weeks",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "by {*} on {} and by",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "and by {*} on {}. The smaller",
+      "reason": "Example input: a salary the worked example starts from; every figure computed from it is registered."
     }
   ],
   "figures": [
@@ -20012,7 +20115,7 @@
     {
       "page": "/payroll/payroll-deductions/",
       "surface": "main",
-      "anchor": "EI at {}. A biweekly",
+      "anchor": "EI at {}. Under the July 2026",
       "source": {
         "const": "ei.rate"
       },
@@ -29936,6 +30039,853 @@
         "const": "cmhc.minDownPayment.uninsuredRate"
       },
       "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {} {*}",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:45000,periods:26})[25].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {} +{*}",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:45000,periods:26})[0].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{} +{*}",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:45000,periods:26})[0].net - payYear(P26,{code:'ON',salary:45000,periods:26})[25].net)"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{} {*}",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:45000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:45000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {} {*}",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:60000,periods:26})[25].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {} +{*}",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:60000,periods:26})[0].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{} +{*}",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:60000,periods:26})[0].net - payYear(P26,{code:'ON',salary:60000,periods:26})[25].net)"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{} {*}",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:60000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:60000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {} {*}",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:80000,periods:26})[25].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {} −{*}",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:80000,periods:26})[0].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{} +{*}",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:80000,periods:26})[0].net - payYear(P26,{code:'ON',salary:80000,periods:26})[25].net)"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{} {*}",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:80000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:80000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{*} {*} {} {*}",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:120000,periods:26})[25].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{*} {*} {*} {} −{*}",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:120000,periods:26})[0].net"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{*} {*} {*} {*} −{} +{*}",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:120000,periods:26})[0].net - payYear(P26,{code:'ON',salary:120000,periods:26})[25].net)"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays {*} {*} {*} +{*} +{*} {*} {*} {*} +{*} +{*} {*} {*} {*} −{*} +{*} {*} {*} {*} −{*} +{} Check your",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:120000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:120000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact",
+      "note": "2026: T4127 July 2026 engine, last of 26 pays with year-to-date CPP/CPP2/EI. 2027: same engine on data/rates-2027.js, first pay."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "about {} in 2026",
+      "source": {
+        "engine": "(() => { for (let s = 60000; s <= 120000; s += 100) { if (payYear(P27,{code:'ON',salary:s,periods:26})[0].net < payYear(P26,{code:'ON',salary:s,periods:26})[25].net) return s; } return null; })()"
+      },
+      "format": "round:1000",
+      "note": "Lowest salary (to $100) where the first 2027 Ontario biweekly pay is below the last 2026 pay; shown rounded to $1,000."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Above about {}: CPP",
+      "source": {
+        "engine": "(() => { for (let s = 60000; s <= 120000; s += 100) { if (payYear(P27,{code:'ON',salary:s,periods:26})[0].net < payYear(P26,{code:'ON',salary:s,periods:26})[25].net) return s; } return null; })()"
+      },
+      "format": "round:1000",
+      "note": "Lowest salary (to $100) where the first 2027 Ontario biweekly pay is below the last 2026 pay; shown rounded to $1,000."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Under about {}: a small",
+      "source": {
+        "engine": "(() => { for (let s = 60000; s <= 120000; s += 100) { if (payYear(P27,{code:'ON',salary:s,periods:26})[0].net < payYear(P26,{code:'ON',salary:s,periods:26})[25].net) return s; } return null; })()"
+      },
+      "format": "round:1000",
+      "note": "Lowest salary (to $100) where the first 2027 Ontario biweekly pay is below the last 2026 pay; shown rounded to $1,000."
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "has {} of CPP and",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:120000,periods:26})[0].cpp"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP and {} of EI taken off",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:120000,periods:26})[0].ei"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "lands {} below",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:120000,periods:26})[0].net - payYear(P26,{code:'ON',salary:120000,periods:26})[25].net)"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "by then: {} came off",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:80000,periods:26})[25].cpp2"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "swaps that for {} of CPP",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:80000,periods:26})[0].cpp"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP and {} of EI. Tax",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:80000,periods:26})[0].ei"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rises by {}, because",
+      "source": {
+        "engine": "Math.round(((payYear(P27,{code:'ON',salary:80000,periods:26})[0].federalTax + payYear(P27,{code:'ON',salary:80000,periods:26})[0].provincialTax) - (payYear(P26,{code:'ON',salary:80000,periods:26})[25].federalTax + payYear(P26,{code:'ON',salary:80000,periods:26})[25].provincialTax)) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "comes to {}. Under",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:120000,periods:26})[25].net"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate falls from {} to {*}: the base",
+      "source": {
+        "const": "cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate falls from {*} to {}: the base",
+      "source": {
+        "const": "payroll2027.cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "part drops from {} to {*}, a cut",
+      "source": {
+        "const": "cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "part drops from {*} to {}, a cut",
+      "source": {
+        "const": "payroll2027.cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "stays at {}. EI moves",
+      "source": {
+        "const": "cpp.enhancedCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "other way, from {} to {*}. Federal",
+      "source": {
+        "const": "ei.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "other way, from {*} to {}. Federal",
+      "source": {
+        "const": "payroll2027.ei.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pay has {} of CPP instead",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:60000,periods:26})[0].cpp"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP instead of {}, {*} of EI",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:60000,periods:26})[25].cpp"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "{} of EI instead of",
+      "source": {
+        "engine": "payYear(P27,{code:'ON',salary:60000,periods:26})[0].ei"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "EI instead of {}, and",
+      "source": {
+        "engine": "payYear(P26,{code:'ON',salary:60000,periods:26})[25].ei"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "and {} of tax instead",
+      "source": {
+        "engine": "Math.round((payYear(P27,{code:'ON',salary:60000,periods:26})[0].federalTax + payYear(P27,{code:'ON',salary:60000,periods:26})[0].provincialTax) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "tax instead of {}. That",
+      "source": {
+        "engine": "Math.round((payYear(P26,{code:'ON',salary:60000,periods:26})[25].federalTax + payYear(P26,{code:'ON',salary:60000,periods:26})[25].provincialTax) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "nets to {} more",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:60000,periods:26})[0].net - payYear(P26,{code:'ON',salary:60000,periods:26})[25].net)"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP employee rate {} {*} CPP maximum",
+      "source": {
+        "const": "cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP employee rate {*} {} CPP maximum",
+      "source": {
+        "const": "payroll2027.cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pensionable earnings {} {*} Most",
+      "source": {
+        "const": "cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pensionable earnings {*} {} Most",
+      "source": {
+        "const": "payroll2027.cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in CPP {} {*} CPP2",
+      "source": {
+        "const": "cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in CPP {*} {} CPP2",
+      "source": {
+        "const": "payroll2027.cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP2 earnings ceiling {} {*}",
+      "source": {
+        "const": "cpp.cpp2.yampe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "CPP2 earnings ceiling {*} {}",
+      "source": {
+        "const": "payroll2027.cpp.cpp2.yampe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in CPP2 {} {*}",
+      "source": {
+        "const": "cpp.cpp2.maxContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in CPP2 {*} {}",
+      "source": {
+        "const": "payroll2027.cpp.cpp2.maxContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "EI employee rate {} {*}",
+      "source": {
+        "const": "ei.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "EI employee rate {*} {}",
+      "source": {
+        "const": "payroll2027.ei.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "EI maximum insurable earnings {} {*}",
+      "source": {
+        "const": "ei.maxInsurableEarnings"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "EI maximum insurable earnings {*} {}",
+      "source": {
+        "const": "payroll2027.ei.maxInsurableEarnings"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in EI {} {*}",
+      "source": {
+        "const": "ei.maxEmployeePremium"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pays in EI {*} {}",
+      "source": {
+        "const": "payroll2027.ei.maxEmployeePremium"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Federal lowest bracket ends at {} {*}",
+      "source": {
+        "const": "federal.brackets.0.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Federal lowest bracket ends at {*} {}",
+      "source": {
+        "const": "payroll2027.federal.brackets.0.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Federal basic personal amount {} {*}",
+      "source": {
+        "const": "federal.bpa.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Federal basic personal amount {*} {}",
+      "source": {
+        "const": "payroll2027.federal.bpa.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Ontario lowest bracket ends at {} {*}",
+      "source": {
+        "const": "provinces.ON.brackets.0.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Ontario lowest bracket ends at {*} {}",
+      "source": {
+        "const": "payroll2027.ON.brackets.0.max"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Ontario basic personal amount {} {*}",
+      "source": {
+        "const": "provinces.ON.bpa"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Ontario basic personal amount {*} {}",
+      "source": {
+        "const": "payroll2027.ON.bpa"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "stays at {} of earnings",
+      "source": {
+        "const": "payroll2027.cpp.cpp2.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rise by {} for 2027",
+      "source": {
+        "const": "payroll2027.federal.indexationFactor"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "Ontario's by {}. The Ontario",
+      "source": {
+        "const": "payroll2027.ON.indexationFactor"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "pay is {} less than",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:120000,periods:26})[0].net - payYear(P26,{code:'ON',salary:120000,periods:26})[25].net)"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate falls from {} to {*} because",
+      "source": {
+        "const": "cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate falls from {*} to {} because",
+      "source": {
+        "const": "payroll2027.cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate drops from {} to {*}. The most",
+      "source": {
+        "const": "cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "rate drops from {*} to {}. The most",
+      "source": {
+        "const": "payroll2027.cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "in 2027 is {}, down from",
+      "source": {
+        "const": "payroll2027.cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "down from {}, even",
+      "source": {
+        "const": "cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "ceiling rises to {}.",
+      "source": {
+        "const": "payroll2027.cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "salary under {}, and CPP",
+      "source": {
+        "const": "payroll2027.ei.maxInsurableEarnings"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "never stops under {}.",
+      "source": {
+        "const": "payroll2027.cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "2026 by {} on {*} and",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:45000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:45000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "main",
+      "anchor": "and by {} on {*}. The smaller",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:120000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:120000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "pay is {} less than",
+      "source": {
+        "engine": "Math.abs(payYear(P27,{code:'ON',salary:120000,periods:26})[0].net - payYear(P26,{code:'ON',salary:120000,periods:26})[25].net)"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "rate falls from {} to {*} because",
+      "source": {
+        "const": "cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "rate falls from {*} to {} because",
+      "source": {
+        "const": "payroll2027.cpp.rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "rate drops from {} to {*}. The most",
+      "source": {
+        "const": "cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "rate drops from {*} to {}. The most",
+      "source": {
+        "const": "payroll2027.cpp.baseCpp1Rate"
+      },
+      "format": "percent"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "in 2027 is {}, down from",
+      "source": {
+        "const": "payroll2027.cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "down from {}, even",
+      "source": {
+        "const": "cpp.maxEmployeeContribution"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "ceiling rises to {}.",
+      "source": {
+        "const": "payroll2027.cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "salary under {}, and CPP",
+      "source": {
+        "const": "payroll2027.ei.maxInsurableEarnings"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "never stops under {}.",
+      "source": {
+        "const": "payroll2027.cpp.ympe"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "2026 by {} on {*} and",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:45000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:45000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact"
+    },
+    {
+      "page": "/guides/january-2027-paycheque/",
+      "surface": "jsonld",
+      "anchor": "and by {} on {*}. The smaller",
+      "source": {
+        "engine": "Math.round((yearNet(payYear(P27,{code:'ON',salary:120000,periods:26})) - yearNet(payYear(P26,{code:'ON',salary:120000,periods:26}))) * 100) / 100"
+      },
+      "format": "exact"
     }
   ],
   "lenient": []

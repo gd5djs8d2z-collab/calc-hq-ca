@@ -17,6 +17,8 @@
  *   'october'   re-indexed each October 1 (Ontario minimum wage, ESA s.23.1).
  *   'statutory' changes only by legislation — never stale on a calendar.
  * A node's own `cadence` wins; otherwise it inherits its block's `_cadence`.
+ * A block may set `_effectiveFrom` (YYYY-MM-DD) for figures published ahead of the date they
+ * apply from; gen-history then dates their rows from it instead of from last_verified.
  *
  * USAGE
  *   node scripts/check-constants.mjs [--as-of YYYY-MM-DD] [--verbose]
@@ -94,10 +96,11 @@ const isNode = (x) => x !== null && typeof x === 'object' && !Array.isArray(x) &
 /** Walk the tree and return one record per leaf. */
 export function collect(root = TAX_CONSTANTS_2026) {
   const out = [];
-  (function walk(obj, path, inheritedCadence) {
+  (function walk(obj, path, inheritedCadence, inheritedFrom) {
     const cadence = obj._cadence ?? inheritedCadence;
+    const from = obj._effectiveFrom ?? inheritedFrom;
     for (const [key, val] of Object.entries(obj)) {
-      if (key === '_cadence') continue;
+      if (key === '_cadence' || key === '_effectiveFrom') continue;
       const p = path ? `${path}.${key}` : key;
       if (isNode(val)) {
         out.push({
@@ -107,9 +110,10 @@ export function collect(root = TAX_CONSTANTS_2026) {
           last_verified: val.last_verified ?? null,
           cadence: val.cadence ?? cadence ?? DEFAULT_CADENCE,
           explicitCadence: val.cadence ?? obj._cadence ?? null,
+          effectiveFrom: from ?? null,
         });
       } else if (val !== null && typeof val === 'object' && !Array.isArray(val)) {
-        walk(val, p, cadence);
+        walk(val, p, cadence, from);
       } else {
         // A bare scalar/array leaf — no provenance at all. Exempt only if its exact key
         // name is on the structural allowlist above.
@@ -118,7 +122,7 @@ export function collect(root = TAX_CONSTANTS_2026) {
                    exempt: STRUCTURAL_EXEMPT.has(key) });
       }
     }
-  })(root, '', undefined);
+  })(root, '', undefined, undefined);
   return out;
 }
 

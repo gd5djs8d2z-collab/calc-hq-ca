@@ -1777,6 +1777,850 @@
     "cadence": "semiannual"
   },
   {
+    "key": "payroll2027.federal.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.federal.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 60044,
+        "rate": 0.14
+      },
+      {
+        "min": 60044,
+        "max": 120088,
+        "rate": 0.205
+      },
+      {
+        "min": 120088,
+        "max": 186157,
+        "rate": 0.26
+      },
+      {
+        "min": 186157,
+        "max": 265203,
+        "rate": 0.29
+      },
+      {
+        "min": 265203,
+        "max": "Infinity",
+        "rate": 0.33
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.federal.bpa",
+    "value": {
+      "max": 16879,
+      "min": 15214,
+      "phaseOutStart": 186157,
+      "phaseOutEnd": 265203,
+      "creditRate": 0.14
+    },
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.federal.canadaEmploymentAmountBase",
+    "value": 1540,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.rate",
+    "value": 0.0575,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.ympe",
+    "value": 76700,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.maxEmployeeContribution",
+    "value": 4209,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.baseCpp1Rate",
+    "value": 0.0475,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/cpp-qpp-br-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.cpp2.rate",
+    "value": 0.04,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.cpp2.yampe",
+    "value": 87400,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.cpp.cpp2.maxContribution",
+    "value": 428,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/calculating-deductions/making-deductions/second-additional-cpp-contribution-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ei.rate",
+    "value": 0.0164,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ei.maxInsurableEarnings",
+    "value": 70800,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ei.maxEmployeePremium",
+    "value": 1161.12,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ei.employerRate",
+    "value": 0.02296,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ON.indexationFactor",
+    "value": 0.021,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ON.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 55023,
+        "rate": 0.0505
+      },
+      {
+        "min": 55023,
+        "max": 110049,
+        "rate": 0.0915
+      },
+      {
+        "min": 110049,
+        "max": 150000,
+        "rate": 0.1116
+      },
+      {
+        "min": 150000,
+        "max": 220000,
+        "rate": 0.1216
+      },
+      {
+        "min": 220000,
+        "max": "Infinity",
+        "rate": 0.1316
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ON.bpa",
+    "value": 13261,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ON.surtax",
+    "value": [
+      {
+        "over": 5940,
+        "rate": 0.2
+      },
+      {
+        "over": 7603,
+        "rate": 0.36
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.ON.ontarioTaxReduction",
+    "value": {
+      "basic": 306
+    },
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.AB.indexationFactor",
+    "value": 0.02,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.AB.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 62424,
+        "rate": 0.08
+      },
+      {
+        "min": 62424,
+        "max": 157344,
+        "rate": 0.1
+      },
+      {
+        "min": 157344,
+        "max": 188813,
+        "rate": 0.12
+      },
+      {
+        "min": 188813,
+        "max": 251750,
+        "rate": 0.13
+      },
+      {
+        "min": 251750,
+        "max": 377625,
+        "rate": 0.14
+      },
+      {
+        "min": 377625,
+        "max": "Infinity",
+        "rate": 0.15
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.AB.bpa",
+    "value": 23225,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.AB.k5p",
+    "value": {
+      "threshold": 4993.92,
+      "rate": 0.25
+    },
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.BC.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 50363,
+        "rate": 0.056
+      },
+      {
+        "min": 50363,
+        "max": 100728,
+        "rate": 0.077
+      },
+      {
+        "min": 100728,
+        "max": 115648,
+        "rate": 0.105
+      },
+      {
+        "min": 115648,
+        "max": 140430,
+        "rate": 0.1229
+      },
+      {
+        "min": 140430,
+        "max": 190405,
+        "rate": 0.147
+      },
+      {
+        "min": 190405,
+        "max": 265545,
+        "rate": 0.168
+      },
+      {
+        "min": 265545,
+        "max": "Infinity",
+        "rate": 0.205
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.BC.bpa",
+    "value": 13216,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.BC.kp",
+    "value": [
+      0,
+      1058,
+      3878,
+      5948,
+      9332,
+      13331,
+      23156
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.BC.taxReduction",
+    "value": {
+      "max": 690,
+      "start": 25570,
+      "rate": 0.0356,
+      "cutoff": 44952
+    },
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.MB.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 47000,
+        "rate": 0.108
+      },
+      {
+        "min": 47000,
+        "max": 100000,
+        "rate": 0.1275
+      },
+      {
+        "min": 100000,
+        "max": "Infinity",
+        "rate": 0.174
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.MB.bpaPhaseOut",
+    "value": {
+      "max": 15780,
+      "min": 0,
+      "phaseOutStart": 200000,
+      "phaseOutEnd": 400000
+    },
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NB.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NB.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 53693,
+        "rate": 0.094
+      },
+      {
+        "min": 53693,
+        "max": 107388,
+        "rate": 0.14
+      },
+      {
+        "min": 107388,
+        "max": 198902,
+        "rate": 0.16
+      },
+      {
+        "min": 198902,
+        "max": "Infinity",
+        "rate": 0.195
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NB.bpa",
+    "value": 14019,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NL.indexationFactor",
+    "value": 0.033,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NL.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 46152,
+        "rate": 0.087
+      },
+      {
+        "min": 46152,
+        "max": 92303,
+        "rate": 0.145
+      },
+      {
+        "min": 92303,
+        "max": 164792,
+        "rate": 0.158
+      },
+      {
+        "min": 164792,
+        "max": 230710,
+        "rate": 0.178
+      },
+      {
+        "min": 230710,
+        "max": 294734,
+        "rate": 0.198
+      },
+      {
+        "min": 294734,
+        "max": 589469,
+        "rate": 0.208
+      },
+      {
+        "min": 589469,
+        "max": 1178938,
+        "rate": 0.213
+      },
+      {
+        "min": 1178938,
+        "max": "Infinity",
+        "rate": 0.218
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NL.bpa",
+    "value": 15495,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NS.indexationFactor",
+    "value": 0.035,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NS.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 32080,
+        "rate": 0.0879
+      },
+      {
+        "min": 32080,
+        "max": 64160,
+        "rate": 0.1495
+      },
+      {
+        "min": 64160,
+        "max": 100827,
+        "rate": 0.1667
+      },
+      {
+        "min": 100827,
+        "max": 162624,
+        "rate": 0.175
+      },
+      {
+        "min": 162624,
+        "max": "Infinity",
+        "rate": 0.21
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NS.bpa",
+    "value": 12350,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NT.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NT.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 54381,
+        "rate": 0.059
+      },
+      {
+        "min": 54381,
+        "max": 108765,
+        "rate": 0.086
+      },
+      {
+        "min": 108765,
+        "max": 176827,
+        "rate": 0.122
+      },
+      {
+        "min": 176827,
+        "max": "Infinity",
+        "rate": 0.1405
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NT.bpa",
+    "value": 18672,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NU.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NU.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 57252,
+        "rate": 0.04
+      },
+      {
+        "min": 57252,
+        "max": 114503,
+        "rate": 0.07
+      },
+      {
+        "min": 114503,
+        "max": 186156,
+        "rate": 0.09
+      },
+      {
+        "min": 186156,
+        "max": "Infinity",
+        "rate": 0.115
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.NU.bpa",
+    "value": 20170,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.PE.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 33928,
+        "rate": 0.095
+      },
+      {
+        "min": 33928,
+        "max": 65820,
+        "rate": 0.1347
+      },
+      {
+        "min": 65820,
+        "max": 106890,
+        "rate": 0.166
+      },
+      {
+        "min": 106890,
+        "max": 142520,
+        "rate": 0.1762
+      },
+      {
+        "min": 142520,
+        "max": 200000,
+        "rate": 0.19
+      },
+      {
+        "min": 200000,
+        "max": "Infinity",
+        "rate": 0.2
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.PE.bpa",
+    "value": 15000,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.SK.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.SK.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 55950,
+        "rate": 0.105
+      },
+      {
+        "min": 55950,
+        "max": 159856,
+        "rate": 0.125
+      },
+      {
+        "min": 159856,
+        "max": "Infinity",
+        "rate": 0.145
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.SK.bpa",
+    "value": 21411,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.YT.indexationFactor",
+    "value": 0.026,
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/thrrtsmnts-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
+    "key": "payroll2027.YT.brackets",
+    "value": [
+      {
+        "min": 0,
+        "max": 60044,
+        "rate": 0.064
+      },
+      {
+        "min": 60044,
+        "max": 120088,
+        "rate": 0.09
+      },
+      {
+        "min": 120088,
+        "max": 186157,
+        "rate": 0.109
+      },
+      {
+        "min": 186157,
+        "max": 500000,
+        "rate": 0.128
+      },
+      {
+        "min": 500000,
+        "max": "Infinity",
+        "rate": 0.15
+      }
+    ],
+    "effective_from": "2027-01-01",
+    "effective_to": null,
+    "source_url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/rtsncmtrshldcnstnt-01-27e.csv",
+    "verified_at": "2026-12-08",
+    "cadence": "january"
+  },
+  {
     "key": "capitalGains.lcge",
     "value": 1275000,
     "effective_from": "2026-01-01",

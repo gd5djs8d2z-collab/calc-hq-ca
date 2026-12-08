@@ -8,6 +8,17 @@ benefit-program constant too — lives once, with provenance, in
 `ONTARIO_ESA`, `CCB`, `LTT`, `CPP_RETIREMENT`, `EI_PARENTAL`, `QPIP_PARENTAL`) from it and
 holds **behaviour only** — so you change a number in **one** place.
 
+**Two payroll years, one switch (from 2026-12-08).** The `payroll2027` block stamps CRA's T4127
+124th edition for all twelve payroll jurisdictions, and `data/rates-2027.js` unwraps it.
+`assets/js/payroll-engine.js` binds the same formulas to both rates files (`ENGINES[2026]`,
+`ENGINES[2027]`) and `payrollDeductions()` picks one by the visitor's date (`rateYear()`:
+2027 from January 1, 2027). Only the payroll deductions calculator and the January 2027
+paycheque guide use 2027; the annual tax engine and every other page stay on `rates-2026.js`
+until the 2027 annual-engine update. The gates never depend on today's date: registry
+expressions see the 2026 payroll engine unqualified, `P26` / `P27` name each edition, and
+`test-payroll.mjs` tests both. 2027 is checked against T4127 Tables 8.1-8.7
+(`scripts/fixtures/t4127-jan-2027-*.json`); it has no PDOC cases yet.
+
 Eight standing rules keep it honest. Rules 1, 3 and 5 are calendar passes (January, quarterly,
 July); Rule 2 is event-driven; Rule 4 is the automated check that tells you which is due; Rule 6
 ties the figures quoted in page copy back to the values they restate; Rule 7 says which form each
